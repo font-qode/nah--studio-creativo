@@ -28,7 +28,8 @@
     align-items: center;
     height: 300px;
     width: auto;
-    margin-inline: calc(-5 * var(--margen-lateral));
+    margin-inline: calc(-1 * var(--margen-lateral));
+    overflow-x: auto;
     background-color: var(--color-principal);
 }
 
@@ -38,4 +39,11 @@
     height: 90%;
     width: 400px;
     background-color: var(--color-blanco);
+}
+
+.imagenes-contenedor-campañas > .contenedor > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
