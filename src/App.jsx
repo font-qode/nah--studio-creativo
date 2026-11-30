@@ -3,6 +3,7 @@ import Campañas from './components/Campañas/Campañas';
 import Community from './components/Community/Community';
 import Contacto from './components/Contacto/Contacto';
 import Educacion from './components/Educacion/Educacion';
+import Footer from './components/Footer/Footer';
 import Header from './components/Header/Header';
 import Hero from './components/Hero/Hero';
 import Sobremi from './components/Sobremi/Sobremi';
@@ -20,6 +21,7 @@ function App() {
       < Community />
       < Educacion />
       < Contacto />
+      < Footer />
     </>
   )
 }

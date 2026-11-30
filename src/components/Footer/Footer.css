@@ -1,0 +1,21 @@
+.footer {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    justify-items: center;
+    align-items: center;
+    min-height: clamp(260px, 46vw, 520px);
+    padding: 16px 16px 12px;
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+    text-align: center;
+}
+
+.footer-logo {
+    display: block;
+    width: min(100%, 500px);
+    height: auto;
+}
+
+.footer-copy {
+    font-size: 10px;
+}

@@ -5,15 +5,50 @@
     padding: 75px var(--margen-lateral);
     overflow-x: clip;
     min-height: 100vh;
-    gap: 100px;
+    gap: 200px;
     background-color: var(--color-blanco);
 }
 
 .titulo-community {
-    font-size: 75px;
-    margin-bottom: 15px;
+    font-size: 60px;
+
+}
+
+.titulo-community-2{
+    font-size: 60px;
+    margin-top: -40px;
+
+}
+
+.descripcion-1-community {
+    width: 90%;
+}
+
+.descripcion-2-community {
+    width: 90%;
+}
+
+.info-community-contenedor {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    gap: 10px;
+    justify-content: center;
+}
+
+.video-community-contenedor {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .trabajos-community-contenedor {
-    
+    display: flex;
+    flex-direction: row;
+}
+
+.img-televisor {
+    height: 400px;
+    width: auto;
 }

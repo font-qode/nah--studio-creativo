@@ -1,0 +1,55 @@
+.educacion {
+    display: flex;
+    flex-direction: row;
+    padding: 50px clamp(16px, 4vw, 50px);
+    min-height: 100vh;
+    gap: 25px;
+    justify-content: space-around;
+    background-color: var(--color-principal);
+}
+
+.titulo-educacion-contenedor {
+    display: flex;
+    align-items: center;
+}
+
+.titulo-educacion {
+    font-size: 120px;
+    color: var(--color-blanco);
+}
+
+.info-educacion-contenedor {
+    position: relative;
+    align-self: flex-start;
+    width: min(100%, 540px);
+    min-width: 0;
+}
+
+.imagen-hoja {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.texto-educacion {
+    position: absolute;
+    inset: 13% 12% 30%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(8px, 2vw, 24px);
+    color: #222;
+    font-size: clamp(0.875rem, 2vw, 1.25rem);
+    line-height: 1.25;
+}
+
+.texto-educacion p {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .educacion {
+        flex-direction: column-reverse;
+        justify-content: flex-end;
+    }
+}

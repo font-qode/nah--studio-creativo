@@ -2,14 +2,10 @@ import './Footer.css';
 
 function Footer() {
     return (
-        <section>
-            <div>
-                <img src="" alt="" />
-            </div>
-            <div>
-                <span></span>
-            </div>
-        </section>
+        <footer className="footer">
+            <img className="footer-logo" src="/logo_nahü_rojo.png" width="500" height="500" alt="NAHÜ Studio Creativo" />
+            <span className="footer-copy">© 2026 NAHÜ Studio Creativo.</span>
+        </footer>
     )
 }
 
