@@ -1,0 +1,41 @@
+.campañas {
+    display: flex;
+    flex-direction: column;
+    --margen-lateral: clamp(16px, 4vw, 50px);
+    padding: 75px var(--margen-lateral);
+    overflow-x: clip;
+    min-height: 100vh;
+    gap: 100px;
+    background-color: var(--color-blanco);
+}
+
+.titulo-campañas {
+    font-size: 75px;
+    margin-bottom: 15px;
+}
+
+.descripcion-campañas {
+    font-size: 14px;
+    max-width: 50%;
+}
+
+.titulo-campaña {
+    font-size: 40px;
+}
+
+.imagenes-contenedor-campañas {
+    display: flex;
+    align-items: center;
+    height: 300px;
+    width: auto;
+    margin-inline: calc(-5 * var(--margen-lateral));
+    background-color: var(--color-principal);
+}
+
+.imagenes-contenedor-campañas > .contenedor {
+    flex-shrink: 0;
+    margin: 5px;
+    height: 90%;
+    width: 400px;
+    background-color: var(--color-blanco);
+}

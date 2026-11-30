@@ -1,15 +1,19 @@
 .trabajos {
     display: flex;
     flex-direction: column;
-    padding: 50px clamp(16px, 4vw, 50px);
+    padding: 75px clamp(16px, 4vw, 50px);
     min-height: 100vh;
-    gap: 25px;
+    gap: 50px;
     background-color: var(--color-principal);
     color: var(--color-blanco);
 }
 
 .titulo-trabajos {
     font-family: var(--fuente-titulos);
+}
+
+.span-trabajos {
+  font-size: 20px;
 }
 
 .titulo-2-trabajos {
@@ -20,4 +24,125 @@
 
 .subtitulo-trabajos {
     color: var(--color-blanco);
+    font-size: 40px;
+}
+
+.info-contenedor-trabajos {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 75%;
+}
+
+.trabajos-galeria {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  background-color: var(--color-blanco);
+  padding: 20px;
+}
+
+.trabajos-miniatura {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+@media (hover: hover) {
+  .trabajos-miniatura:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgb(0 0 0 / 14%);
+  }
+}
+
+.trabajos-miniatura img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+html:has(.trabajos-visor[open]) {
+  overflow: hidden;
+}
+
+.trabajos-visor {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.trabajos-visor::backdrop {
+  background: rgb(0 0 0 / 80%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trabajos-visor[open],
+  .trabajos-visor[open]::backdrop {
+    animation: trabajos-aparecer 220ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trabajos-miniatura {
+    transition: none;
+  }
+}
+
+@keyframes trabajos-aparecer {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.trabajos-visor img {
+  display: block;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 112px);
+  object-fit: contain;
+}
+
+.trabajos-cerrar {
+  position: absolute;
+  top: -48px;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #222;
+  color: var(--color-blanco);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.trabajos-boton {
+  display: block;
+  margin: 24px auto 0;
+  padding: 12px 24px;
+  border: 1px solid var(--color-blanco);
+  border-radius: 24px;
+  background: transparent;
+  color: var(--color-blanco);
+  font-family: var(--fuente-textos);
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .trabajos-galeria {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }

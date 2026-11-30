@@ -1,0 +1,19 @@
+.community {
+    display: flex;
+    flex-direction: column;
+    --margen-lateral: clamp(16px, 4vw, 50px);
+    padding: 75px var(--margen-lateral);
+    overflow-x: clip;
+    min-height: 100vh;
+    gap: 100px;
+    background-color: var(--color-blanco);
+}
+
+.titulo-community {
+    font-size: 75px;
+    margin-bottom: 15px;
+}
+
+.trabajos-community-contenedor {
+    
+}
