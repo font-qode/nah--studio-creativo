@@ -5,7 +5,7 @@ import { imagenesHba } from "../../data/imagenesCampañas";
 
 function Campañas() {
   return (
-    <section className="campañas">
+    <section className="campañas" id="campanas">
       <div className="titulo-contenedor-campañas">
         <h2 className="titulo-campañas">Las ideas no se quedan quietas.</h2>
         <p className="descripcion-campañas">
@@ -15,7 +15,8 @@ function Campañas() {
           conectar con cada audiencia.
         </p>
       </div>
-      <div className="campaña-contenedor">
+      <div className="contennedor-campañas">
+        <div className="campaña-contenedor">
         <h3 className="titulo-campaña">¡HOH!</h3>
         <div className="imagenes-contenedor-campañas">
             {imagenesHoh.map((campaña) => (      
@@ -44,6 +45,7 @@ function Campañas() {
           </div>
             ))}
         </div>
+      </div>
       </div>
     </section>
   );

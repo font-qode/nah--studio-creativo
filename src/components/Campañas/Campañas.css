@@ -5,8 +5,14 @@
     padding: 75px var(--margen-lateral);
     overflow-x: clip;
     min-height: 100vh;
-    gap: 100px;
     background-color: var(--color-blanco);
+    gap: 50px;
+}
+
+.contennedor-campañas {
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
 }
 
 .titulo-campañas {

@@ -1,69 +1,204 @@
 .trabajos {
+    --trabajos-margen: clamp(16px, 4vw, 50px);
     display: flex;
     flex-direction: column;
-    padding: 75px clamp(16px, 4vw, 50px);
+    padding: 75px var(--trabajos-margen) 0;
     min-height: 100vh;
     gap: 50px;
-    background-color: var(--color-principal);
-    color: var(--color-blanco);
+    color: var(--color-principal);
 }
 
 .titulo-trabajos {
     font-family: var(--fuente-titulos);
+    margin-left: 20px;
 }
 
 .span-trabajos {
-  font-size: 20px;
+  font-size: 14px;
+  margin-bottom: -10px;
 }
 
 .titulo-2-trabajos {
-    font-size: 75px;
-    margin-top: -20px;
+    font-size: clamp(42px, 7vw, 65px);
+    line-height: 1.1;
     color: var(--color-blanco);
+    margin-left: 20px;
 }
 
 .subtitulo-trabajos {
-    color: var(--color-blanco);
-    font-size: 40px;
+    color: var(--color-principal);
+    font-size: clamp(28px, 4vw, 40px);
+}
+
+.span-titulo-trabajos-contenedor {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-texto);
 }
 
 .info-contenedor-trabajos {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  max-width: 75%;
+  justify-content: center;
+  gap: 10px;
+  width: 50%;
+  color: var(--color-texto);
+  background-color: var(--color-blanco);
+  margin-left: 50px;
 }
+
 
 .trabajos-galeria {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 4px;
-  background-color: var(--color-blanco);
-  padding: 20px;
+  margin-inline: calc(-1 * var(--trabajos-margen));
+  padding-block: clamp(28px, 5vw, 64px);
+  background: var(--color-blanco);
+  color: var(--color-texto);
 }
 
-.trabajos-miniatura {
-  display: block;
-  min-width: 0;
-  padding: 0;
-  border: 0;
+.texto-1, .texto-2, .texto-3 {
+  font-size: 13px;
+}
+
+.trabajos-selector,
+.trabajos-navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-inline: var(--trabajos-margen);
+}
+
+.trabajos-selector button,
+.trabajos-navegacion button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
   background: transparent;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
-  transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-@media (hover: hover) {
-  .trabajos-miniatura:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 3px 8px rgb(0 0 0 / 14%);
-  }
+.trabajos-selector button[aria-pressed="true"],
+.trabajos-selector button:hover,
+.trabajos-navegacion button:hover {
+  border-color: var(--color-principal);
+  background: var(--color-principal);
+  color: var(--color-blanco);
 }
 
-.trabajos-miniatura img {
+.trabajos-escenario {
+  --ancho-tarjeta: clamp(180px, 33vw, 460px);
+  position: relative;
+  height: calc(var(--ancho-tarjeta) * 1.18 + 56px);
+  overflow: clip;
+}
+
+.trabajos-tarjeta {
+  --desplazamiento: 0px;
+  --escala: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--ancho-tarjeta);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: clamp(14px, 2vw, 26px);
+  background: #f0e9e8;
+  box-shadow: 0 14px 36px rgb(36 13 14 / 22%);
+  cursor: pointer;
+  transform: translate(calc(-50% + var(--desplazamiento)), -50%) scale(var(--escala));
+}
+
+.titulo-trabajos-contenedor {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 24%);
+  background-color: var(--color-principal);
+  padding: 75px 50px;
+  color: var(--color-blanco);
+  margin-left: -100px;
+}
+
+.contenedor-texto-trabajos {
+  display: flex;
+}
+
+.trabajos-tarjeta[data-posicion="-2"] {
+  --desplazamiento: calc(var(--ancho-tarjeta) * -1.24);
+}
+
+.trabajos-tarjeta[data-posicion="2"] {
+  --desplazamiento: calc(var(--ancho-tarjeta) * 1.24);
+}
+
+.trabajos-tarjeta[data-posicion="-2"],
+.trabajos-tarjeta[data-posicion="2"] {
+  --escala: 0.64;
+  --opacidad-mascara: 0.56;
+}
+
+.trabajos-tarjeta[data-posicion="-1"] {
+  --desplazamiento: calc(var(--ancho-tarjeta) * -0.66);
+}
+
+.trabajos-tarjeta[data-posicion="1"] {
+  --desplazamiento: calc(var(--ancho-tarjeta) * 0.66);
+}
+
+.trabajos-tarjeta[data-posicion="-1"],
+.trabajos-tarjeta[data-posicion="1"] {
+  --escala: 0.82;
+  --opacidad-mascara: 0.36;
+  z-index: 1;
+}
+
+.trabajos-tarjeta:not([data-posicion="0"])::after {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / var(--opacidad-mascara));
+  pointer-events: none;
+  content: "";
+}
+
+.trabajos-tarjeta[data-posicion="0"] {
+  z-index: 2;
+}
+
+.trabajos-tarjeta img {
   display: block;
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 1 / 1.18;
   object-fit: cover;
+}
+
+.trabajos-ampliar {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-blanco);
+  color: var(--color-principal);
+  font-size: 22px;
+}
+
+.trabajos-galeria button:focus-visible {
+  outline: 2px solid var(--color-principal);
+  outline-offset: 3px;
+}
+
+.trabajos-navegacion {
+  gap: 16px;
+  font-size: 14px;
 }
 
 html:has(.trabajos-visor[open]) {
@@ -88,61 +223,5 @@ html:has(.trabajos-visor[open]) {
   .trabajos-visor[open],
   .trabajos-visor[open]::backdrop {
     animation: trabajos-aparecer 220ms ease-out;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .trabajos-miniatura {
-    transition: none;
-  }
-}
-
-@keyframes trabajos-aparecer {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-.trabajos-visor img {
-  display: block;
-  max-width: calc(100vw - 32px);
-  max-height: calc(100dvh - 112px);
-  object-fit: contain;
-}
-
-.trabajos-cerrar {
-  position: absolute;
-  top: -48px;
-  right: 0;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: #222;
-  color: var(--color-blanco);
-  font-size: 28px;
-  cursor: pointer;
-}
-
-.trabajos-boton {
-  display: block;
-  margin: 24px auto 0;
-  padding: 12px 24px;
-  border: 1px solid var(--color-blanco);
-  border-radius: 24px;
-  background: transparent;
-  color: var(--color-blanco);
-  font-family: var(--fuente-textos);
-  cursor: pointer;
-}
-
-@media (min-width: 768px) {
-  .trabajos-galeria {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

@@ -2,11 +2,11 @@ import "./Community.css";
 
 function Community() {
   return (
-    <section className="community">
+    <section className="community" id="community">
       <div className="trabajos-community-contenedor">
         <div className="info-community-contenedor">
           <h2 className="titulo-community">WORLDSKILLS</h2>
-          <h2 className="titulo-community-2">ARGENTINA</h2>
+          <h2 className="titulo-community-2">ARGENTINA - PONER FOTOS DE FONDO</h2>
           <p className="descripcion-1-community">
             Como Community Manager de WorldSkills Argentina, trabajo en la
             comunicación digital de una organización que impulsa el talento, las

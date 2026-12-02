@@ -2,7 +2,7 @@ import './Educacion.css';
 
 function Educacion() {
     return (
-        <section className='educacion'>
+        <section className='educacion' id="educacion">
             <div className='info-educacion-contenedor'>
                 <img className='imagen-hoja' src="/hoja.png" width="1025" height="1534" alt="Estrategia · Diseño · Resultados" />
                 <div className='texto-educacion'>

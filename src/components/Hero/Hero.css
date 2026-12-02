@@ -16,12 +16,13 @@
 
 .img-hero {
     display: flex;
-    height: 600px;
+    height: 500px;
     width: auto;
 }
 
 .subtitulo-hero {
     font-size: 18px;
+    text-align: center;
 }
 
 .explorar-contenedor {
@@ -53,7 +54,7 @@
 .subtitulo-contenedor {
     display: flex;
     flex-direction: column;
-    text-align: center;
+    text-align: start;
     gap: 1px;
 }
 
@@ -75,6 +76,12 @@
 }
 
 .logo-titulo-contenedor > img {
-    max-width: 100%;
+    max-width: 90%;
     height: auto;
+}
+
+.logo-titulo-contenedor > img,
+.img-hero,
+.img-hero-mobile > img {
+    filter: drop-shadow(0 9px 12px rgb(0 0 0 / 22%));
 }

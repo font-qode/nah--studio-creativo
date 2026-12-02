@@ -2,10 +2,10 @@ import './Hero.css';
 
 function Hero() {
     return (
-        <section className='hero'>
+        <section className='hero' id="inicio">
             <div className="info-contenedor">
                 <div className="logo-titulo-contenedor">
-                    <img src="/logo_nahü_blanco.png" alt="Logo de NAHÜ" />
+                    <img src="/logo_nahü_rojo.png" alt="Logo de NAHÜ" />
                     <div className='subtitulo-contenedor'>
                         <h5 className='subtitulo-hero'>Transformo ideas en estrategias</h5>
                         <h5 className='subtitulo-hero'>que funcionan.</h5>

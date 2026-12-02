@@ -2,7 +2,7 @@ import './Sobremi.css';
 
 function Sobremi() {
     return (
-        <section className='sobremi'>
+        <section className='sobremi' id="sobre-mi">
             <div className='titulo-contenedor'>
                 <h2 className='titulo-sobremi'>¡Hola, soy </h2>
                 <h2 className='titulo-2-sobremi'> MILI! </h2>

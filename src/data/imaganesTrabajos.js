@@ -9,7 +9,7 @@ export const imagenesTrabajos = [
     },
     {
         id: 2,
-        imagen: "/trabajo-3.jpeg"
+        imagen: "/trabajo-3.png"
     },
     {
         id: 3,
@@ -21,7 +21,7 @@ export const imagenesTrabajos = [
     },
     {
         id: 5,
-        imagen: "/trabajo-6.jpeg"
+        imagen: "/trabajo-6.png"
     },
     {
         id: 6,
@@ -37,18 +37,42 @@ export const imagenesTrabajos = [
     },
     {
         id: 9,
-        imagen: "/trabajo-10.jpeg"
+        imagen: "/trabajo-10.png"
     },
     {
         id: 10,
-        imagen: "/trabajo-11.png"
+        imagen: "/trabajo-11.jpeg"
     },
     {
         id: 11,
-        imagen: "/trabajo-12.png"
+        imagen: "/trabajo-12.jpeg"
     },
     {
         id: 12,
-        imagen: "/trabajo-13.png"
+        imagen: "/trabajo-13.jpeg"
+    },
+    {
+        id: 13,
+        imagen: "/trabajo-14.jpeg"
+    },
+    {
+        id: 14,
+        imagen: "/trabajo-15.jpeg"
+    },
+    {
+        id: 15,
+        imagen: "/trabajo-16.jpeg"
+    },
+    {
+        id: 16,
+        imagen: "/trabajo-17.jpeg"
+    },
+    {
+        id: 17,
+        imagen: "/trabajo-18.jpeg"
+    },
+    {
+        id: 18,
+        imagen: "/trabajo-19.jpeg"
     }
 ]

@@ -8,25 +8,25 @@ function Header() {
             </div>
             <div className="secciones-contenedor">
                 <div className="secciones">
-                    <a className='enlaces-secciones' href="">Inicio</a>
+                    <a className='enlaces-secciones' href="#inicio">Inicio</a>
                 </div>
                 <div className="secciones">
-                    <a className='enlaces-secciones' href="">Sobre mi</a>
+                    <a className='enlaces-secciones' href="#sobre-mi">Sobre mi</a>
                 </div>
                 <div className="secciones">
-                    <a className='enlaces-secciones' href="">Trabajos</a>
+                    <a className='enlaces-secciones' href="#trabajos">Trabajos</a>
                 </div>
                 <div className="secciones">
-                    <a className='enlaces-secciones' href="">Campañas</a>
+                    <a className='enlaces-secciones' href="#campanas">Campañas</a>
                 </div>
                 <div className="secciones">
-                    <a className='enlaces-secciones' href="">Community</a>
+                    <a className='enlaces-secciones' href="#community">Community</a>
                 </div>
                 <div className="secciones">
-                    <a className='enlaces-secciones' href="">Educación</a>
+                    <a className='enlaces-secciones' href="#educacion">Educación</a>
                 </div>
                 <div className="secciones">
-                    <a className='enlaces-secciones' href="">Contacto</a>
+                    <a className='enlaces-secciones' href="#contacto">Contacto</a>
                 </div>
             </div>
         </section>
