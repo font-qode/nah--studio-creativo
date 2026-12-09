@@ -1,35 +1,62 @@
+import { useRef, useState } from 'react';
+import { FaBars, FaTimes } from 'react-icons/fa';
 import './Header.css';
 
+const secciones = [
+    ['inicio', 'Inicio'],
+    ['sobre-mi', 'Sobre mí'],
+    ['trabajos', 'Trabajos'],
+    ['campanas', 'Campañas'],
+    ['community', 'Community'],
+    ['educacion', 'Educación'],
+    ['contacto', 'Contacto'],
+];
+
 function Header() {
+    const [menuAbierto, setMenuAbierto] = useState(false);
+    const botonMenu = useRef(null);
+
+    function cerrarConEscape(evento) {
+        if (evento.key === 'Escape' && menuAbierto) {
+            setMenuAbierto(false);
+            botonMenu.current.focus();
+        }
+    }
+
     return (
-        <section className='header-contenedor'>
+        <header className="header-contenedor" onKeyDown={cerrarConEscape}>
             <div className="logo-contenedor">
-                <img className='img-logo' src="logo_N_rojo.png" alt="logo de NAHÜ" />
+                <img className="img-logo" src="/logo_N_rojo.png" alt="logo de NAHÜ" />
             </div>
-            <div className="secciones-contenedor">
-                <div className="secciones">
-                    <a className='enlaces-secciones' href="#inicio">Inicio</a>
-                </div>
-                <div className="secciones">
-                    <a className='enlaces-secciones' href="#sobre-mi">Sobre mi</a>
-                </div>
-                <div className="secciones">
-                    <a className='enlaces-secciones' href="#trabajos">Trabajos</a>
-                </div>
-                <div className="secciones">
-                    <a className='enlaces-secciones' href="#campanas">Campañas</a>
-                </div>
-                <div className="secciones">
-                    <a className='enlaces-secciones' href="#community">Community</a>
-                </div>
-                <div className="secciones">
-                    <a className='enlaces-secciones' href="#educacion">Educación</a>
-                </div>
-                <div className="secciones">
-                    <a className='enlaces-secciones' href="#contacto">Contacto</a>
-                </div>
-            </div>
-        </section>
+            <button
+                ref={botonMenu}
+                type="button"
+                className="header-boton-menu"
+                aria-controls="navegacion-principal"
+                aria-expanded={menuAbierto}
+                aria-label={menuAbierto ? 'Cerrar menú' : 'Abrir menú'}
+                onClick={() => setMenuAbierto(!menuAbierto)}
+            >
+                {menuAbierto ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
+            </button>
+            <nav
+                id="navegacion-principal"
+                className="secciones-contenedor"
+                aria-label="Navegación principal"
+                data-abierto={menuAbierto}
+            >
+                {secciones.map(([id, titulo]) => (
+                    <a
+                        key={id}
+                        className="enlaces-secciones"
+                        href={`#${id}`}
+                        onClick={() => setMenuAbierto(false)}
+                    >
+                        {titulo}
+                    </a>
+                ))}
+            </nav>
+        </header>
     )
 }
 

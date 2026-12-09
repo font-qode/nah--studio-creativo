@@ -21,53 +21,34 @@ function Trabajos() {
 
   return (
     <section className="trabajos" id="trabajos">
-      <div className="contenedor-texto-trabajos">
-        <div className="titulo-trabajos-contenedor">
-          <p className="titulo-trabajos">Las ideas están para</p>
-          <h2 className="titulo-2-trabajos">hacerlas realidad.</h2>
+      <h2 className="titulo-contenedor">
+        <span className="titulo-regular">Las ideas están para</span>
+        <span className="titulo-destacado">hacerlas realidad</span>
+      </h2>
+      <div className="textos-contenedor">
+        <div className="span-conocer-trabajos-contenedor">
+          <p className="texto-seccion">Conocé lo que hago</p>
+          <h3 className="subtitulo-seccion">Marcas con personalidad propia</h3>
         </div>
-        <div className="info-contenedor-trabajos">
-          <div className="span-conocer-trabajos-contenedor">
-            <p className="span-trabajos">Conocé lo que hago</p>
-            <h3 className="subtitulo-trabajos">Marcas con personalidad propia</h3>
-          </div>
-          <p className="texto-1">
-            Hay negocios que tienen mucho para ofrecer, pero todavía no
-            encontraron cómo mostrarlo.{" "}
-          </p>
-          <p className="texto-2">
-            Mi trabajo es darles una identidad visual que los represente y los
-            ayude a diferenciarse.
-          </p>
-          <p className="texto-3">
-            Desde la elección de tipografías y paletas de colores hasta los
-            recursos gráficos y el estilo visual, cada detalle está pensado para
-            construir una marca con esencia propia
-          </p>
-        </div>
+        <p className="texto-seccion">
+          Hay negocios que tienen mucho para ofrecer, pero todavía no
+          encontraron cómo mostrarlo{" "}
+        </p>
+        <p className="texto-seccion">
+          Mi trabajo es darles una identidad visual que los represente y los
+          ayude a diferenciarse
+        </p>
+        <p className="texto-seccion">
+          Desde la elección de tipografías y paletas de colores hasta los
+          recursos gráficos y el estilo visual, cada detalle está pensado para
+          construir una marca con esencia propia
+        </p>
       </div>
       <div
         className="trabajos-galeria"
         role="region"
         aria-label="Galería de trabajos"
       >
-        <div
-          className="trabajos-selector"
-          role="group"
-          aria-label="Elegir trabajo"
-        >
-          {imagenesTrabajos.map((trabajo, indice) => (
-            <button
-              key={trabajo.id}
-              type="button"
-              aria-label={`Seleccionar trabajo ${trabajo.id + 1}`}
-              aria-pressed={trabajoActivo === indice}
-              onClick={() => setTrabajoActivo(indice)}
-            >
-              {String(trabajo.id + 1).padStart(2, "0")}
-            </button>
-          ))}
-        </div>
         <div className="trabajos-escenario">
           {posiciones.map((posicion) => {
             const indice = obtenerIndice(posicion);

@@ -6,37 +6,39 @@
     gap: 25px;
 }
 
-.titulo-contenedor {
+.sobremi .titulo-contenedor {
     display: flex;
-    flex-direction: row;
-    gap: 15px;
+    flex-wrap: wrap;
+    gap: 0 0.15em;
+    font-size: clamp(2.65rem, 8vw, 100px);
+    line-height: 1.1;
 }
 
-.titulo-sobremi {
-    font-size: 100px;
+.sobremi .titulo-regular {
+    font-size: inherit;
     font-weight: 400;
 }
 
-.titulo-2-sobremi {
-    font-size: 100px;
+.sobremi .titulo-destacado {
+    font-size: inherit;
 }
 
-.textos-contenedor {
+.sobremi .textos-contenedor {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 10px;
     width: 75%;
     margin-bottom: 25px;
+}
+
+.sobremi .texto-seccion {
+    font-size: 16px;
+    letter-spacing: 0.50px;
 }
 
 .subtitulo-contenedor {
     display: flex;
     text-align: start;
-}
-
-.subtitulo-sobremi {
-    font-size: 50px;
-    font-weight: 400;
 }
 
 .cartas-valores-contenedor {
@@ -67,7 +69,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 0.35em;
+    gap: 20px;
     text-align: center;
     font-size: clamp(10px, 3.7cqw, 16px);
     line-height: 1.3;
@@ -79,5 +81,16 @@
 }
 
 .texto-valor {
-    font-size: 12px;
+    font-size: clamp(10px, 3.7cqw, 12px);
+}
+
+@media (max-width: 768px) {
+    .sobremi {
+        min-height: auto;
+    }
+
+    .sobremi .textos-contenedor {
+        width: 100%;
+        margin-bottom: 0;
+    }
 }

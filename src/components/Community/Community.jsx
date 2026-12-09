@@ -5,8 +5,7 @@ function Community() {
     <section className="community" id="community">
       <div className="trabajos-community-contenedor">
         <div className="info-community-contenedor">
-          <h2 className="titulo-community">WORLDSKILLS</h2>
-          <h2 className="titulo-community-2">ARGENTINA - PONER FOTOS DE FONDO</h2>
+          <h2 className="titulo-community">WORLDSKILLS ARGENTINA</h2>
           <p className="descripcion-1-community">
             Como Community Manager de WorldSkills Argentina, trabajo en la
             comunicación digital de una organización que impulsa el talento, las
@@ -18,23 +17,10 @@ function Community() {
             todo lo que sucede detrás de cada competencia en contenido que
             conecte, informe e inspire.
           </p>
-        </div>
-        <div className="video-community-contenedor">
-          <img
-            className="img-televisor"
-            src="/televisor.png"
-            alt="Video de Worldskills"
-          />
+          <button className="boton-community"> Mas información </button>
         </div>
       </div>
       <div className="trabajos-community-contenedor">
-        <div className="video-community-contenedor">
-          <img
-            className="img-televisor"
-            src="/televisor.png"
-            alt="Video de El Obrador"
-          />
-        </div>
         <div className="info-community-contenedor">
           <h2 className="titulo-community">EL OBRADOR</h2>
           <p className="descripcion-1-community">
@@ -48,9 +34,13 @@ function Community() {
             combinando estrategia, creatividad y producción para mostrar todo lo
             que sucede dentro de El Obrador y conectar con la audiencia.
           </p>
+          <button className="boton-community"> Mas información </button>
         </div>
       </div>
-      <div className="trabajos-community-contenedor">
+      <div className="trabajos-community-contenedor bloque-escuela-vecinos">
+        <div className="fondo-escuela-vecinos" aria-hidden="true">
+          <img src="/ev.jpeg" alt="" />
+        </div>
         <div className="info-community-contenedor">
           <h2 className="titulo-community">ESCUELA DE VECINOS</h2>
           <p className="descripcion-1-community">
@@ -65,13 +55,7 @@ function Community() {
             experiencia, poniendo en primer plano a sus protagonistas y las
             ideas que construyen.
           </p>
-        </div>
-        <div className="video-community-contenedor">
-          <img
-            className="img-televisor"
-            src="/televisor.png"
-            alt="Video de Escuela de vecinos"
-          />
+          <button className="boton-community"> Mas información </button>
         </div>
       </div>
     </section>

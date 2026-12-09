@@ -4,16 +4,13 @@ function Sobremi() {
     return (
         <section className='sobremi' id="sobre-mi">
             <div className='titulo-contenedor'>
-                <h2 className='titulo-sobremi'>¡Hola, soy </h2>
-                <h2 className='titulo-2-sobremi'> MILI! </h2>
+                <h2 className='titulo-regular'>¡Hola, soy </h2>
+                <h2 className='titulo-destacado'> MILI! </h2>
             </div>
             <div className='textos-contenedor'>
-                <p className='textos-sobremi'>Me encanta armar estrategias de contenido, lanzar campañas que realmente funcionen y crear piezas creativas que conecten con la audiencia.</p>
-                <p className='textos-sobremi'>Mi onda es comunicar de forma auténtica y efectiva: fortalecer la identidad de cada marca y hacer que se luzca en redes. Ofrezco un servicio integral que mezcla estrategia, creatividad y atención personalizada.</p>
-                <p className='textos-sobremi'>Soy una comunicadora comprometida, orientada a resultados y siempre con ganas de encontrar nuevas formas de potenciar la presencia digital de las marcas con las que trabajo.</p>
-            </div>
-            <div className='subtitulo-contenedor'>
-                <h3 className='subtitulo-sobremi'>Lo que me mueve</h3>
+                <p className='texto-seccion'>Me encanta armar estrategias de contenido, lanzar campañas que realmente funcionen y crear piezas creativas que conecten con la audiencia.</p>
+                <p className='texto-seccion'>Mi onda es comunicar de forma auténtica y efectiva: fortalecer la identidad de cada marca y hacer que se luzca en redes. Ofrezco un servicio integral que mezcla estrategia, creatividad y atención personalizada.</p>
+                <p className='texto-seccion'>Soy una comunicadora comprometida, orientada a resultados y siempre con ganas de encontrar nuevas formas de potenciar la presencia digital de las marcas con las que trabajo.</p>
             </div>
             <div className='cartas-valores-contenedor'>
                 <div className='carta-contenedor'>

@@ -1,6 +1,5 @@
+import { FaFacebook, FaInstagram, FaLinkedin, FaWhatsapp } from 'react-icons/fa';
 import './Contacto.css';
-
-const instagram = 'na.hu_studiocreativo';
 
 function Contacto() {
     return (
@@ -9,27 +8,27 @@ function Contacto() {
                 <h2 id="titulo-contacto" className="contacto-titulo">Contacto</h2>
                 <ul className="contacto-lista">
                     <li>
-                        <a className="contacto-enlace" href={`https://www.instagram.com/${instagram}/`}>
-                            <span className="contacto-icono-instagram" aria-hidden="true" />
-                            {instagram}
+                        <a className="contacto-enlace" href="https://www.instagram.com/na.hu_studiocreativo/">
+                            <FaInstagram className="contacto-icono" aria-hidden="true" />
+                            Instagram
                         </a>
                     </li>
                     <li>
-                        <a className="contacto-enlace" href={`https://www.instagram.com/${instagram}/`}>
-                            <span className="contacto-icono-instagram" aria-hidden="true" />
-                            {instagram}
+                        <a className="contacto-enlace" href="https://www.facebook.com/">
+                            <FaFacebook className="contacto-icono" aria-hidden="true" />
+                            Facebook
                         </a>
                     </li>
                     <li>
-                        <a className="contacto-enlace" href={`https://www.instagram.com/${instagram}/`}>
-                            <span className="contacto-icono-instagram" aria-hidden="true" />
-                            {instagram}
+                        <a className="contacto-enlace" href="https://www.linkedin.com/">
+                            <FaLinkedin className="contacto-icono" aria-hidden="true" />
+                            LinkedIn
                         </a>
                     </li>
                     <li>
-                        <a className="contacto-enlace" href={`https://www.instagram.com/${instagram}/`}>
-                            <span className="contacto-icono-instagram" aria-hidden="true" />
-                            {instagram}
+                        <a className="contacto-enlace" href="https://www.whatsapp.com/">
+                            <FaWhatsapp className="contacto-icono" aria-hidden="true" />
+                            WhatsApp
                         </a>
                     </li>
                 </ul>

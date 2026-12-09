@@ -1,11 +1,47 @@
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import "./Campañas.css";
-import { imagenesHoh } from "../../data/imagenesCampañas";
-import { imagenesEasy } from "../../data/imagenesCampañas";
-import { imagenesHba } from "../../data/imagenesCampañas";
+import { imagenesHoh, imagenesEasy, imagenesHba } from "../../data/imagenesCampañas";
+
+const campañas = [
+  { titulo: "¡HOH!", imagenes: imagenesHoh },
+  { titulo: "EASY", imagenes: imagenesEasy, haciaIzquierda: true },
+  { titulo: "HECHO EN BUENOS AIRES", imagenes: imagenesHba },
+];
 
 function Campañas() {
+  const [movimientoActivo, setMovimientoActivo] = useState(
+    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const filasRef = useRef(null);
+
+  function alternarMovimiento() {
+    const filas = Array.from(filasRef.current.querySelectorAll(".pista-campaña"), (pista) => {
+      const contenedor = pista.parentElement;
+      const anchoGrupo = pista.firstElementChild.getBoundingClientRect().width;
+      const desplazamiento = movimientoActivo
+        ? -new DOMMatrix(getComputedStyle(pista).transform).m41
+        : contenedor.scrollLeft;
+
+      return { pista, contenedor, fraccion: (desplazamiento % anchoGrupo) / anchoGrupo, anchoGrupo };
+    });
+
+    flushSync(() => setMovimientoActivo(!movimientoActivo));
+
+    for (const { pista, contenedor, fraccion, anchoGrupo } of filas) {
+      if (movimientoActivo) {
+        contenedor.scrollLeft = fraccion * anchoGrupo;
+      } else {
+        const [animacion] = pista.getAnimations();
+        const duracion = animacion.effect.getComputedTiming().duration;
+        const haciaIzquierda = pista.dataset.haciaIzquierda === "true";
+        animacion.currentTime = (haciaIzquierda ? fraccion : 1 - fraccion) * duracion;
+      }
+    }
+  }
+
   return (
-    <section className="campañas" id="campanas">
+    <section className="campañas" id="campanas" data-movimiento-activo={movimientoActivo}>
       <div className="titulo-contenedor-campañas">
         <h2 className="titulo-campañas">Las ideas no se quedan quietas.</h2>
         <p className="descripcion-campañas">
@@ -15,38 +51,46 @@ function Campañas() {
           conectar con cada audiencia.
         </p>
       </div>
-      <div className="contennedor-campañas">
-        <div className="campaña-contenedor">
-        <h3 className="titulo-campaña">¡HOH!</h3>
-        <div className="imagenes-contenedor-campañas">
-            {imagenesHoh.map((campaña) => (      
-          <div key={campaña.id} className="contenedor">
-                <img src={campaña.imagen} alt={campaña.id} loading="lazy" />
+      <div className="contennedor-campañas" ref={filasRef}>
+        {campañas.map(({ titulo, imagenes, haciaIzquierda }) => (
+          <div className="campaña-contenedor" key={titulo}>
+            <h3 className="titulo-campaña">{titulo}</h3>
+            <div
+              className="imagenes-contenedor-campañas"
+              tabIndex={movimientoActivo ? undefined : 0}
+              role="region"
+              aria-label={titulo}
+            >
+              <div
+                className="pista-campaña"
+                data-hacia-izquierda={haciaIzquierda}
+                style={{ "--duracion-campaña": `${imagenes.length * 6}s` }}
+              >
+                {[false, true].map((esCopia) => (
+                  <div
+                    className="grupo-imagenes-campaña"
+                    key={String(esCopia)}
+                    aria-hidden={esCopia ? true : undefined}
+                  >
+                    {imagenes.map(({ id, imagen }) => (
+                      <div key={id} className="contenedor">
+                        <img src={imagen} alt={esCopia ? "" : String(id)} loading="lazy" />
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-            ))}
-        </div>
+        ))}
       </div>
-      <div className="campaña-contenedor">
-        <h3 className="titulo-campaña">EASY</h3>
-        <div className="imagenes-contenedor-campañas">
-          {imagenesEasy.map((campaña) => (      
-          <div key={campaña.id} className="contenedor">
-                <img src={campaña.imagen} alt={campaña.id} loading="lazy" />
-          </div>
-            ))}
-        </div>
-      </div>
-      <div className="campaña-contenedor">
-        <h3 className="titulo-campaña">HECHO EN BUENOS AIRES</h3>
-        <div className="imagenes-contenedor-campañas">
-          {imagenesHba.map((campaña) => (      
-          <div key={campaña.id} className="contenedor">
-                <img src={campaña.imagen} alt={campaña.id} loading="lazy" />
-          </div>
-            ))}
-        </div>
-      </div>
-      </div>
+      <button
+        className="boton-movimiento-campañas"
+        type="button"
+        onClick={alternarMovimiento}
+      >
+        {movimientoActivo ? "Desactivar movimiento" : "Activar movimiento"}
+      </button>
     </section>
   );
 }

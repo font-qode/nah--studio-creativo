@@ -2,53 +2,113 @@
     display: flex;
     flex-direction: column;
     --margen-lateral: clamp(16px, 4vw, 50px);
-    padding: 75px var(--margen-lateral);
+    margin: 75px 0;
     overflow-x: clip;
-    min-height: 100vh;
-    gap: 200px;
     background-color: var(--color-blanco);
 }
 
 .titulo-community {
-    font-size: 60px;
+    font-size: clamp(1.75rem, 4vw, 60px);
+    line-height: 1.05;
+    overflow-wrap: anywhere;
 
 }
 
-.titulo-community-2{
-    font-size: 60px;
-    margin-top: -40px;
+.boton-community {
+    border: none;
+    background-color: transparent;
+    color: #fff;
+    text-align: start;
+    padding: 0;
+    cursor: pointer;
+    font-family: var(--fuente-textos);
 
+    &:hover {
+        text-decoration: underline;
+    }
 }
 
 .descripcion-1-community {
-    width: 90%;
+    max-width: 65ch;
 }
 
 .descripcion-2-community {
-    width: 90%;
+    max-width: 65ch;
 }
 
 .info-community-contenedor {
     display: flex;
     flex-direction: column;
-    width: 50%;
-    gap: 10px;
+    min-width: 0;
+    gap: 20px;
     justify-content: center;
-}
-
-.video-community-contenedor {
-    width: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
 .trabajos-community-contenedor {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: flex;
-    flex-direction: row;
+    padding: 120px 50px;
+    background-color: #222;
+    color: var(--color-blanco);
 }
 
-.img-televisor {
-    height: 400px;
-    width: auto;
+.trabajos-community-contenedor::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(rgb(0 0 0 / 65%), rgb(0 0 0 / 65%)),
+        url("/worldskills-1.png") center / cover no-repeat;
+}
+
+.bloque-escuela-vecinos::before {
+    background: rgb(0 0 0 / 65%);
+}
+
+.fondo-escuela-vecinos {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    container-type: size;
+    display: grid;
+    place-items: center;
+}
+
+.fondo-escuela-vecinos img {
+    position: absolute;
+    width: 100cqh;
+    height: 100cqw;
+    object-fit: cover;
+    rotate: -90deg;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .trabajos-community-contenedor::before {
+        transition: transform 350ms ease;
+    }
+
+    .trabajos-community-contenedor:hover::before {
+        transform: scale(1.06);
+    }
+
+    .fondo-escuela-vecinos img {
+        transition: transform 350ms ease;
+    }
+
+    .bloque-escuela-vecinos:hover .fondo-escuela-vecinos img {
+        transform: scale(1.06);
+    }
+}
+
+.trabajos-community-contenedor h2 {
+    color: inherit;
+}
+
+@media (max-width: 768px) {
+    .community {
+        min-height: auto;
+        padding-block: 48px;
+    }
 }
