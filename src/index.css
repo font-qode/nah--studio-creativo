@@ -38,3 +38,13 @@ h5 {
   font-family: var(--fuente-titulos);
   color: var(--color-principal);
 }
+
+@media (max-width: 850px) {
+  :root {
+    --texto-mobile: 12px;
+  }
+
+  body {
+    font-size: var(--texto-mobile);
+  }
+}

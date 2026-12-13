@@ -22,7 +22,7 @@
 }
 
 .descripcion-campañas {
-    font-size: 16px;
+    font-size: var(--texto-mobile, 16px);
     letter-spacing: 0.50px;
     max-width: 50%;
 }

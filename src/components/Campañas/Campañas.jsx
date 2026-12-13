@@ -43,12 +43,12 @@ function Campañas() {
   return (
     <section className="campañas" id="campanas" data-movimiento-activo={movimientoActivo}>
       <div className="titulo-contenedor-campañas">
-        <h2 className="titulo-campañas">Las ideas no se quedan quietas.</h2>
+        <h2 className="titulo-campañas">Las ideas no se quedan quietas</h2>
         <p className="descripcion-campañas">
           En esta sección vas a encontrar campañas y acciones de comunicación
           desarrolladas para diferentes proyectos, donde la creatividad se
           convierte en contenido, piezas visuales y experiencias pensadas para
-          conectar con cada audiencia.
+          conectar con cada audiencia
         </p>
       </div>
       <div className="contennedor-campañas" ref={filasRef}>
@@ -89,7 +89,7 @@ function Campañas() {
         type="button"
         onClick={alternarMovimiento}
       >
-        {movimientoActivo ? "Desactivar movimiento" : "Activar movimiento"}
+        {movimientoActivo ? "on" : "off"}
       </button>
     </section>
   );

@@ -8,7 +8,6 @@ const secciones = [
     ['trabajos', 'Trabajos'],
     ['campanas', 'Campañas'],
     ['community', 'Community'],
-    ['educacion', 'Educación'],
     ['contacto', 'Contacto'],
 ];
 
@@ -26,7 +25,9 @@ function Header() {
     return (
         <header className="header-contenedor" onKeyDown={cerrarConEscape}>
             <div className="logo-contenedor">
-                <img className="img-logo" src="/logo_N_rojo.png" alt="logo de NAHÜ" />
+                <a href="#inicio">
+                    <img className="img-logo" src="/logo_N_rojo.png" alt="logo de NAHÜ" />
+                </a>
             </div>
             <button
                 ref={botonMenu}

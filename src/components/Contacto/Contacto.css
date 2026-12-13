@@ -22,6 +22,7 @@
     line-height: 0.8;
     text-align: center;
     text-transform: uppercase;
+    margin-top: 75px;
 }
 
 .contacto-lista {
@@ -42,15 +43,18 @@
     border: 1px solid currentColor;
     border-radius: clamp(18px, 1.6vw, 27px);
     color: inherit;
-    font-size: clamp(0.875rem, 1.6vw, 1.75rem);
+    font-size: var(--texto-mobile, clamp(0.875rem, 1.6vw, 1.25rem));
     text-decoration: none;
-    transition: 0.5s;
+    transition: box-shadow 180ms ease;
 }
 
-.contacto-enlace[href]:hover,
+.contacto-enlace[href]:hover {
+    box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+}
+
 .contacto-enlace[href]:focus-visible {
-    background-color: var(--color-principal);
-    color: var(--color-blanco);
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
 }
 
 .contacto-icono {
@@ -86,6 +90,7 @@
     .contacto-titulo {
         font-size: clamp(2rem, 10vw, 3.5rem);
         line-height: 1;
+        margin-top: 15px;
     }
 
     .contacto-lista {

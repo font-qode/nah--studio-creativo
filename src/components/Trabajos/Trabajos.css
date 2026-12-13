@@ -34,11 +34,17 @@
 .trabajos .subtitulo-seccion {
   font-size: clamp(1.875rem, 5vw, 50px);
   font-weight: 400;
+  line-height: 1.1;
 }
 
 .trabajos .texto-seccion {
-  font-size: 16px;
+  font-size: var(--texto-mobile, 16px);
   letter-spacing: 0.50px;
+}
+
+.trabajos .conoce-trabajos {
+  font-family: var(--fuente-titulos);
+  line-height: 1.1;
 }
 
 .trabajos-galeria {
@@ -172,7 +178,7 @@
 
 .trabajos-navegacion {
   gap: 16px;
-  font-size: 14px;
+  font-size: var(--texto-mobile, 14px);
 }
 
 html:has(.trabajos-visor[open]) {

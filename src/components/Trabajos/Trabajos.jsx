@@ -27,7 +27,7 @@ function Trabajos() {
       </h2>
       <div className="textos-contenedor">
         <div className="span-conocer-trabajos-contenedor">
-          <p className="texto-seccion">Conocé lo que hago</p>
+          <p className="texto-seccion conoce-trabajos">Conocé lo que hago</p>
           <h3 className="subtitulo-seccion">Marcas con personalidad propia</h3>
         </div>
         <p className="texto-seccion">

@@ -2,7 +2,7 @@
     display: flex;
     flex-direction: column;
     --margen-lateral: clamp(16px, 4vw, 50px);
-    margin: 75px 0;
+    margin: 75px 0 0 0;
     overflow-x: clip;
     background-color: var(--color-blanco);
 }
@@ -60,7 +60,15 @@
     inset: 0;
     z-index: -1;
     background: linear-gradient(rgb(0 0 0 / 65%), rgb(0 0 0 / 65%)),
-        url("/worldskills-1.png") center / cover no-repeat;
+        var(--imagen-community, url("/3.png")) var(--posicion-imagen-community, center) / cover no-repeat;
+}
+
+.bloque-worldskills {
+    --posicion-imagen-community: center 57%;
+}
+
+.bloque-el-obrador {
+    --imagen-community: url("/obrador.jpeg");
 }
 
 .bloque-escuela-vecinos::before {
@@ -109,6 +117,25 @@
 @media (max-width: 768px) {
     .community {
         min-height: auto;
-        padding-block: 48px;
+        margin-top: 32px;
+    }
+
+    .trabajos-community-contenedor {
+        justify-content: center;
+        padding: 75px 20px;
+    }
+
+    .info-community-contenedor {
+        align-items: center;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .descripcion-1-community, .descripcion-2-community {
+        padding: 0 30px;
+    }
+
+    .boton-community {
+        text-align: center;
     }
 }
