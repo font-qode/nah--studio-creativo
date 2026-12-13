@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import "./Campañas.css";
+import { motion } from "framer-motion";
+import { animacionTitulo } from "../animacionTitulo";
 import { imagenesHoh, imagenesEasy, imagenesHba } from "../../data/imagenesCampañas";
 
 const campañas = [
@@ -43,18 +45,21 @@ function Campañas() {
   return (
     <section className="campañas" id="campanas" data-movimiento-activo={movimientoActivo}>
       <div className="titulo-contenedor-campañas">
-        <h2 className="titulo-campañas">Las ideas no se quedan quietas</h2>
-        <p className="descripcion-campañas">
+        <motion.h2 className="titulo-campañas" {...animacionTitulo}>Las ideas no se quedan quietas</motion.h2>
+        <motion.p initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.6, ease: "easeOut" }}
+  viewport={{ once: true, amount: 0.2 }} className="descripcion-campañas">
           En esta sección vas a encontrar campañas y acciones de comunicación
           desarrolladas para diferentes proyectos, donde la creatividad se
           convierte en contenido, piezas visuales y experiencias pensadas para
           conectar con cada audiencia
-        </p>
+        </motion.p>
       </div>
       <div className="contennedor-campañas" ref={filasRef}>
         {campañas.map(({ titulo, imagenes, haciaIzquierda }) => (
           <div className="campaña-contenedor" key={titulo}>
-            <h3 className="titulo-campaña">{titulo}</h3>
+            <motion.h3 className="titulo-campaña" {...animacionTitulo}>{titulo}</motion.h3>
             <div
               className="imagenes-contenedor-campañas"
               tabIndex={movimientoActivo ? undefined : 0}

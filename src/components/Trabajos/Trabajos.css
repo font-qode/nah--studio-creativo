@@ -26,9 +26,14 @@
 .trabajos .textos-contenedor {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  width: 75%;
+  gap: 20px;
   margin-bottom: 25px;
+}
+
+.texto-contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .trabajos .subtitulo-seccion {
@@ -38,8 +43,8 @@
 }
 
 .trabajos .texto-seccion {
-  font-size: var(--texto-mobile, 16px);
-  letter-spacing: 0.50px;
+  font-size: var(--texto-mobile, 14px);
+  max-width: 60%;
 }
 
 .trabajos .conoce-trabajos {
@@ -49,7 +54,7 @@
 
 .trabajos-galeria {
   margin-inline: calc(-1 * var(--trabajos-margen));
-  padding-block: clamp(28px, 5vw, 64px);
+  padding-block: clamp(28px, 5vw, 24px);
   background: var(--color-blanco);
   color: var(--color-texto);
 }
@@ -236,6 +241,11 @@ html:has(.trabajos-visor[open]) {
     width: 100%;
     margin-bottom: 0;
   }
+
+  .trabajos .texto-seccion {
+    max-width: 80%;
+  }
+
 }
 
 @media (max-width: 640px) {

@@ -54,11 +54,17 @@
     color: var(--color-blanco);
 }
 
-.trabajos-community-contenedor::before {
-    content: "";
+.fondo-community {
     position: absolute;
     inset: 0;
     z-index: -1;
+    pointer-events: none;
+}
+
+.fondo-community::before {
+    content: "";
+    position: absolute;
+    inset: 0;
     background: linear-gradient(rgb(0 0 0 / 65%), rgb(0 0 0 / 65%)),
         var(--imagen-community, url("/3.png")) var(--posicion-imagen-community, center) / cover no-repeat;
 }
@@ -71,14 +77,12 @@
     --imagen-community: url("/obrador.jpeg");
 }
 
-.bloque-escuela-vecinos::before {
+.fondo-escuela-vecinos::before {
+    z-index: 1;
     background: rgb(0 0 0 / 65%);
 }
 
 .fondo-escuela-vecinos {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
     container-type: size;
     display: grid;
     place-items: center;
@@ -93,11 +97,11 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .trabajos-community-contenedor::before {
+    .fondo-community::before {
         transition: transform 350ms ease;
     }
 
-    .trabajos-community-contenedor:hover::before {
+    .trabajos-community-contenedor:hover .fondo-community::before {
         transform: scale(1.06);
     }
 

@@ -43,7 +43,7 @@
     border: 1px solid currentColor;
     border-radius: clamp(18px, 1.6vw, 27px);
     color: inherit;
-    font-size: var(--texto-mobile, clamp(0.875rem, 1.6vw, 1.25rem));
+    font-size: var(--texto-mobile, 14px);
     text-decoration: none;
     transition: box-shadow 180ms ease;
 }
@@ -68,7 +68,7 @@
     height: auto;
     /* El margen compensa el padding y el borde transparente sobre el cable. */
     margin-top: calc(-1 * var(--contacto-padding-superior) - var(--contacto-ancho-telefono) * 0.02);
-    transform: scaleX(-1);
+    scale: -1 1;
     z-index: -1;
     pointer-events: none;
 }

@@ -28,15 +28,32 @@
 .explorar-contenedor {
     display: flex;
     position: absolute;
-    right: 50%;
+    left: 50%;
     bottom: 5%;
+    translate: -50% 0;
 }
 
 .explorar-span {
     font-family: var(--fuente-titulos);
-    font-size: var(--texto-mobile, 16px);
+    font-size: var(--texto-mobile, 14px);
     color: var(--color-principal);
     text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .explorar-span[data-flotar="true"] {
+        animation: explorar-flotar 1.5s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes explorar-flotar {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-10px);
+    }
 }
 
 .flecha {
@@ -61,13 +78,18 @@
 
 .boton-hero {
     display: inline-block;
-    font: 13px Arial, sans-serif;
+    font: var(--texto-mobile, 14px) Arial, sans-serif;
     text-decoration: none;
     color: var(--color-principal);
     border: 1px solid var(--color-principal);
     background-color: var(--color-blanco);
     padding: 10px 30px;
     border-radius: 20px;
+    transition: box-shadow 180ms ease;
+}
+
+.boton-hero:hover {
+    box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
 }
 
 .logo-titulo-contenedor {
@@ -171,8 +193,10 @@
     }
 
     .explorar-contenedor {
+        left: auto;
         right: 16px;
         bottom: calc(var(--ancho-motivo) * 0.09);
+        translate: none;
     }
 
     .explorar-span {

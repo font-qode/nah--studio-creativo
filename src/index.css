@@ -26,8 +26,13 @@ html {
 
 body {
   font-family: var(--fuente-textos);
+  font-size: 14px;
   color: var(--color-texto);
   background-color: var(--color-blanco);
+}
+
+:where(p:not(.texto-valor), li, a, .footer-copy, .boton-movimiento-campañas, .trabajos-navegacion) {
+  letter-spacing: 0.5px;
 }
 
 h1,

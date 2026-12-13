@@ -1,6 +1,9 @@
 import "./Trabajos.css";
 import { useRef, useState } from "react";
 import { imagenesTrabajos } from "../../data/imaganesTrabajos";
+import { motion } from "framer-motion";
+import { animacionImagen } from "../animacionImagen";
+import { animacionTitulo } from "../animacionTitulo";
 
 const posiciones = [-2, 2, -1, 1, 0];
 
@@ -21,28 +24,39 @@ function Trabajos() {
 
   return (
     <section className="trabajos" id="trabajos">
-      <h2 className="titulo-contenedor">
+      <motion.h2 className="titulo-contenedor" {...animacionTitulo}>
         <span className="titulo-regular">Las ideas están para</span>
         <span className="titulo-destacado">hacerlas realidad</span>
-      </h2>
+      </motion.h2>
       <div className="textos-contenedor">
-        <div className="span-conocer-trabajos-contenedor">
+        <motion.div className="span-conocer-trabajos-contenedor" {...animacionTitulo}>
           <p className="texto-seccion conoce-trabajos">Conocé lo que hago</p>
           <h3 className="subtitulo-seccion">Marcas con personalidad propia</h3>
-        </div>
-        <p className="texto-seccion">
+        </motion.div>
+        <div className="texto-contenedor">
+          <motion.p initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.6, ease: "easeOut" }}
+  viewport={{ once: true, amount: 0.2 }} className="texto-seccion">
           Hay negocios que tienen mucho para ofrecer, pero todavía no
           encontraron cómo mostrarlo{" "}
-        </p>
-        <p className="texto-seccion">
+        </motion.p>
+        <motion.p initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.6, ease: "easeOut" }}
+  viewport={{ once: true, amount: 0.2 }} className="texto-seccion">
           Mi trabajo es darles una identidad visual que los represente y los
           ayude a diferenciarse
-        </p>
-        <p className="texto-seccion">
+        </motion.p>
+        <motion.p initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.6, ease: "easeOut" }}
+  viewport={{ once: true, amount: 0.2 }} className="texto-seccion">
           Desde la elección de tipografías y paletas de colores hasta los
           recursos gráficos y el estilo visual, cada detalle está pensado para
           construir una marca con esencia propia
-        </p>
+        </motion.p>
+        </div>
       </div>
       <div
         className="trabajos-galeria"
@@ -68,7 +82,7 @@ function Trabajos() {
                   esActivo ? abrirTrabajo(trabajo) : setTrabajoActivo(indice)
                 }
               >
-                <img src={trabajo.imagen} alt="" loading="lazy" />
+                <motion.img {...animacionImagen} src={trabajo.imagen} alt="" loading="lazy" />
                 {esActivo && (
                   <span className="trabajos-ampliar" aria-hidden="true">
                     ⤢
@@ -87,7 +101,7 @@ function Trabajos() {
             ←
           </button>
           <span aria-live="polite">
-            Trabajo {trabajoActivo + 1} de {imagenesTrabajos.length}
+            {trabajoActivo + 1} de {imagenesTrabajos.length}
           </span>
           <button
             type="button"
@@ -118,7 +132,7 @@ function Trabajos() {
           ×
         </button>
         {trabajoAbierto && (
-          <img
+          <motion.img {...animacionImagen}
             src={trabajoAbierto.imagen}
             alt={`Trabajo ${trabajoAbierto.id + 1}`}
           />
