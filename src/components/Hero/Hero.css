@@ -113,14 +113,16 @@
 
 @media (max-width: 850px) {
     .hero {
-        --ancho-motivo: min(75vw, 300px, 39svh);
-        display: grid;
-        grid-template-rows: 1fr auto;
-        height: auto;
-        min-height: 100vh;
-        min-height: 100lvh;
-        padding-top: 65px;
-    }
+    --ancho-motivo: min(75vw, 300px, 39svh);
+
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+
+    box-sizing: border-box;
+    height: 100dvh;
+    min-height: 100dvh;
+    padding-top: 65px;
+}
 
     .hero .info-contenedor {
         justify-content: center;
