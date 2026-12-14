@@ -118,9 +118,9 @@
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
 
+    height: auto;
+    min-height: 105vh;
     box-sizing: border-box;
-    height: 100dvh;
-    min-height: 100dvh;
     padding-top: 65px;
 }
 
