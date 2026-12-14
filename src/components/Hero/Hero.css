@@ -116,7 +116,7 @@
     --ancho-motivo: min(75vw, 300px, 39svh);
 
     display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(min-content, 1fr) auto;
 
     height: auto;
     min-height: 108vh;
@@ -196,10 +196,7 @@
     }
 
     .explorar-contenedor {
-        left: auto;
-        right: 16px;
-        bottom: calc(var(--ancho-motivo) * 0.09);
-        translate: none;
+        bottom: calc(var(--ancho-motivo) * 0.47);
     }
 
     .explorar-span {

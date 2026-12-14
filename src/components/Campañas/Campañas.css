@@ -114,6 +114,10 @@
 }
 
 @media (max-width: 768px) {
+    .titulo-campañas {
+        line-height: 1.05;
+    }
+
     .campañas {
         min-height: auto;
         padding-block: 48px;
