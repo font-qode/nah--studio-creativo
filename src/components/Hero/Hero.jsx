@@ -13,8 +13,7 @@ function Hero() {
   initial={{ opacity: 0, y: 20 }}
   animate={{ opacity: 1, y: 0 }}
   transition={{ duration: 0.7, ease: "easeOut" }} className="logo-titulo-contenedor">
-          <motion.img
-            {...animacionImagen}
+          <img
             src="/logo_nahü_rojo.png"
             alt="Logo de NAHÜ"
           />
@@ -24,13 +23,8 @@ function Hero() {
             <h5 className="subtitulo-hero">Transformo ideas en estrategias</h5>
             <h5 className="subtitulo-hero">que funcionan</h5>
           </div>
-          <div
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.4 }}
-            viewport={{ once: true }}
-          >
-            <a className="boton-hero" href="#contacto">
+          <div>
+            <a className="boton-hero" href="https://wa.me/5493454930893?text=Hola%20Mili%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20hacerte%20una%20consulta." target="_blank" rel="noopener noreferrer">
               Contame tu idea
             </a>
           </div>

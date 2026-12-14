@@ -4,6 +4,8 @@ import "./Campañas.css";
 import { motion } from "framer-motion";
 import { animacionTitulo } from "../animacionTitulo";
 import { imagenesHoh, imagenesEasy, imagenesHba } from "../../data/imagenesCampañas";
+import { LiaToggleOnSolid } from "react-icons/lia";
+import { LiaToggleOffSolid } from "react-icons/lia";
 
 const campañas = [
   { titulo: "¡HOH!", imagenes: imagenesHoh },
@@ -89,13 +91,18 @@ function Campañas() {
           </div>
         ))}
       </div>
-      <button
-        className="boton-movimiento-campañas"
-        type="button"
-        onClick={alternarMovimiento}
-      >
-        {movimientoActivo ? "on" : "off"}
-      </button>
+      <div className="boton-movimiento-contenedor">
+        <span>Presioná para {movimientoActivo ? "desactivar" : "activar"} el movimiento</span>
+        <button
+          className="boton-movimiento-campañas"
+          type="button"
+          aria-label="Movimiento de campañas"
+          aria-pressed={movimientoActivo}
+          onClick={alternarMovimiento}
+        >
+          {movimientoActivo ? <LiaToggleOnSolid aria-hidden="true" /> : <LiaToggleOffSolid aria-hidden="true" />}
+        </button>
+      </div>
     </section>
   );
 }

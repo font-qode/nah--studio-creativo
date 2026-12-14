@@ -49,6 +49,10 @@ h5 {
     --texto-mobile: 12px;
   }
 
+  html {
+    overscroll-behavior-y: none;
+  }
+
   body {
     font-size: var(--texto-mobile);
   }

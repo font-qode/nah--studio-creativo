@@ -13,7 +13,6 @@ const secciones = [
 function Header() {
   const [menuAbierto, setMenuAbierto] = useState(false);
   const botonMenu = useRef(null);
-  
 
   function cerrarConEscape(evento) {
     if (evento.key === "Escape" && menuAbierto) {
@@ -24,9 +23,7 @@ function Header() {
 
   return (
     <header
-    initial={{ opacity: 0, y: -30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 1.2 }} viewport={{ once: true }}
       className="header-contenedor"
-      data-oculto={menuAbierto}
       onKeyDown={cerrarConEscape}
     >
       <a className="logo-contenedor" href="#inicio">

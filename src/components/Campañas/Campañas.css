@@ -27,16 +27,25 @@
 }
 
 .boton-movimiento-campañas {
+    display: flex;
     align-self: flex-start;
-    min-height: 44px;
-    padding: 8px 14px;
-    border: 1px solid var(--color-principal);
-    border-radius: 4px;
-    background-color: var(--color-blanco);
+    font-size: 35px;
+    border: none;
     color: var(--color-principal);
-    font: inherit;
-    font-family: var(--fuente-titulos);
+    background-color: var(--color-blanco);
     cursor: pointer;
+}
+
+.boton-movimiento-contenedor {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.boton-movimiento-contenedor span {
+    font-size: 16px;
+    font-family: var( --fuente-titulos);
+    color: var(--color-principal);
 }
 
 .campañas[data-movimiento-activo="false"] .pista-campaña {
@@ -114,4 +123,22 @@
     .descripcion-campañas {
         max-width: 65ch;
     }
+
+    .boton-movimiento-campañas {
+    font-size: 30px;
+    padding: 0;
+}
+
+    .boton-movimiento-contenedor {
+    display: flex;
+    flex-direction: column;
+    align-self: flex-start;
+    gap: 1px;
+}
+
+.boton-movimiento-contenedor span {
+    font-size: 12px;
+    font-family: var( --fuente-titulos);
+    color: var(--color-principal);
+}
 }

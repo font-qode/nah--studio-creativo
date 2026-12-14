@@ -60,6 +60,7 @@
 @media (max-width: 850px) {
   .header-contenedor {
     padding-inline: clamp(16px, 4vw, 30px);
+    transform: translateZ(0);
   }
 
   .secciones-contenedor {
@@ -121,10 +122,6 @@
     font-size: 18px;
   }
 }
-.header-contenedor[data-oculto="true"]:not(:focus-within) {
-  transform: translateY(-100%);
-}
-
 @media (max-width: 850px) {
   .header-boton-menu[aria-expanded="true"] .header-menu-linea:first-child {
     transform: translateY(6px) rotate(45deg);
@@ -151,10 +148,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .header-contenedor {
-    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
   @media (max-width: 850px) {
     .header-menu-linea {
       transition: transform 300ms ease, opacity 300ms ease;

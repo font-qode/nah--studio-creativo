@@ -17,5 +17,5 @@
 }
 
 .footer-copy {
-    font-size: var(--texto-mobile, 14px);
+    font-size: var(--texto-mobile, 10px);
 }

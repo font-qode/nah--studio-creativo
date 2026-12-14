@@ -19,7 +19,7 @@ function Sobremi() {
       <div className="textos-contenedor">
         <motion.p initial={{ opacity: 0, y: 20 }}
   whileInView={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.6, ease: "easeOut" }}
+  transition={{ duration: 0.7, ease: "easeOut" }}
   viewport={{ once: true, amount: 0.2 }} className="texto-seccion">
           Me encanta armar estrategias de contenido, lanzar campañas que
           realmente funcionen y crear piezas creativas que conecten con la
@@ -27,7 +27,7 @@ function Sobremi() {
         </motion.p>
         <motion.p initial={{ opacity: 0, y: 20 }}
   whileInView={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.6, ease: "easeOut" }}
+  transition={{ duration: 0.7, ease: "easeOut" }}
   viewport={{ once: true, amount: 0.2 }} className="texto-seccion">
           Mi onda es comunicar de forma auténtica y efectiva: fortalecer la
           identidad de cada marca y hacer que se luzca en redes. Ofrezco un
@@ -36,7 +36,7 @@ function Sobremi() {
         </motion.p>
         <motion.p initial={{ opacity: 0, y: 20 }}
   whileInView={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.6, ease: "easeOut" }}
+  transition={{ duration: 0.7, ease: "easeOut" }}
   viewport={{ once: true, amount: 0.2 }} className="texto-seccion">
           Soy una comunicadora comprometida, orientada a resultados y siempre
           con ganas de encontrar nuevas formas de potenciar la presencia
@@ -47,7 +47,7 @@ function Sobremi() {
         <motion.span className="titulo-educacion" id="titulo-educacion" {...animacionTitulo}>Educación</motion.span>
         <motion.ul initial={{ opacity: 0, y: 20 }}
   whileInView={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.6, ease: "easeOut" }}
+  transition={{ duration: 0.7, ease: "easeOut" }}
   viewport={{ once: true, amount: 0.2 }} className="texto-educacion">
           <li>Licenciatura en comunicacion / ORIENTACION EN PUBLICIDAD (UBA)</li>
           <li>CURSO DE COMMUNITY MANAGER (CAPACITARTE - UBA)</li>
