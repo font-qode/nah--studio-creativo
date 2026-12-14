@@ -117,8 +117,8 @@
         display: grid;
         grid-template-rows: 1fr auto;
         height: auto;
-        min-height: 100svh;
-        min-height: 100dvh;
+        min-height: 100vh;
+        min-height: 100lvh;
         padding-top: 65px;
     }
 
