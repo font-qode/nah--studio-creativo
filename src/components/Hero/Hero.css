@@ -113,16 +113,18 @@
 
 @media (max-width: 850px) {
     .hero {
-    --ancho-motivo: min(75vw, 300px, 39svh);
+        --ancho-motivo: min(75vw, 300px, 39svh);
 
-    display: grid;
-    grid-template-rows: minmax(min-content, 1fr) auto;
+        display: grid;
+        grid-template-rows: minmax(min-content, 1fr) auto;
 
-    height: auto;
-    min-height: 108vh;
-    box-sizing: border-box;
-    padding-top: 65px;
-}
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        box-sizing: border-box;
+        padding-top: 65px;
+    }
 
     .hero .info-contenedor {
         justify-content: center;
@@ -158,6 +160,7 @@
     .img-hero-mobile {
         display: grid;
         justify-items: start;
+        transform-origin: left bottom;
         gap: clamp(8px, 2vw, 18px);
         pointer-events: none;
     }
@@ -175,7 +178,9 @@
 
     .img-hero-mobile-inferior {
         width: var(--ancho-motivo);
-        height: calc(var(--ancho-motivo) * 0.39);
+        /* Cubrir el redondeo de subpíxeles sin desplazar el motivo. */
+        height: calc(var(--ancho-motivo) * 0.39 + 1px);
+        margin-bottom: -1px;
     }
 
     .img-hero-mobile img {
